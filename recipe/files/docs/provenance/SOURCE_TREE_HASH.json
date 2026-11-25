@@ -1,0 +1,9 @@
+{
+  "schema": "kitforge.source_tree_hash.v1",
+  "slug": "discourse",
+  "repo": "https://github.com/discourse/discourse",
+  "ref": "v2026.10.2",
+  "commit": "fb51a71e2e1422fd0cf7e59c5cbbaf60f719e1f9",
+  "tree_listing_sha256": "d32209c9318c7aa96acaff549d471442b2170c2d2a93e054bbb8007d5dfe5780",
+  "file_count": 27284
+}

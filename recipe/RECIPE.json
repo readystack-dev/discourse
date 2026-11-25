@@ -1,0 +1,293 @@
+{
+ "schema": "readystack.recipe.v1",
+ "slug": "discourse",
+ "tag": "v2026.10.2-CE-ubuntu24.04-r1",
+ "tarball": "ReadyStack-discourse-v2026.10.2-CE-ubuntu24.04-r1.tar.gz",
+ "tarball_sha256": "53cdc186d5914934f026f86e1b1f00b81874ca3841b0c3fe2f5909bad96951ed",
+ "kit_root": "v2026.10.2-CE-ubuntu24.04-r1",
+ "generated_at": "2026-11-22T06:41:15Z",
+ "generator": "KitForge release/recipe_publish.py",
+ "dockerfile": "Dockerfile.offline.pinned",
+ "build_script": "BUILD_OFFLINE.sh",
+ "preview_lines": 24,
+ "pins": {
+  "upstream": {
+   "repo": "https://github.com/discourse/discourse",
+   "ref": "v2026.10.2",
+   "commit": "fb51a71e2e1422fd0cf7e59c5cbbaf60f719e1f9",
+   "url": "https://github.com/discourse/discourse/tree/fb51a71e2e1422fd0cf7e59c5cbbaf60f719e1f9",
+   "from": "docs/provenance/BUILD_RECIPE.json"
+  },
+  "fetches": [
+   {
+    "kind": "git",
+    "url": "https://github.com/discourse/discourse",
+    "ref": "v2026.10.2"
+   },
+   {
+    "kind": "http",
+    "url": "https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.gz"
+   },
+   {
+    "kind": "http",
+    "url": "https://cache.ruby-lang.org/pub/ruby/index.txt"
+   },
+   {
+    "kind": "http",
+    "url": "https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-x64.tar.gz"
+   },
+   {
+    "kind": "http",
+    "url": "https://nodejs.org/dist/v24.22.3/SHASUMS256.txt"
+   },
+   {
+    "kind": "http",
+    "url": "https://github.com/ImageMagick/ImageMagick/archive/7.1.2-35.tar.gz"
+   }
+  ],
+  "bases": [
+   {
+    "ref": "ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+    "image": "ubuntu:24.04",
+    "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289"
+   }
+  ],
+  "toolchain": {
+   "buildkit": "moby/buildkit:v0.31.2",
+   "buildkit_image_digest": "sha256:e0e67ea9c4bb07bdef683e29f70f3b623d1eb9c82274a9ec04e6bb0511449fb0"
+  },
+  "build_method": "source-rebuild-ruby",
+  "source_date_epoch": 1795311367,
+  "source_date_epoch_utc": "2026-11-22T01:36:07Z",
+  "target": {
+   "image_manifest_digest": "sha256:e17f4e88d9ed192b1e6457f026a56fd1034d20734e82ff64c3e964eca280a4ed",
+   "config_digest": "sha256:0f260d330763f202b6a8454d23ba2e2bc203e3a6a4ffd1cbbd90c9dfd526d49e",
+   "image": "readystack/discourse:v2026.10.2-CE-ubuntu24.04-r1"
+  },
+  "checksummed_files": 50951
+ },
+ "files": [
+  {
+   "path": "BASES.tsv",
+   "size": 121,
+   "sha256": "c506d719c30d576fe42dd46d1cf2a9a05f4f3f364b41e02e4ffad3a1fc19500e",
+   "lines": 1,
+   "public": "full"
+  },
+  {
+   "path": "BUILD_OFFLINE.sh",
+   "size": 8856,
+   "sha256": "6ab4f08a6ec775b32d854f03413b30ecfe555ddba78cf0de956235f5a2a39542",
+   "lines": 162,
+   "public": "preview",
+   "preview_lines": 24
+  },
+  {
+   "path": "CHECKSUMS.sha256",
+   "size": 7980754,
+   "sha256": "2f2d99217ec3a178d9cc17c84e2ec9e384079a019461ff461e69815acaccdae8",
+   "lines": 50951,
+   "public": "account",
+   "stored": "gzip"
+  },
+  {
+   "path": "DOCKERFILE_NAME.txt",
+   "size": 26,
+   "sha256": "9aadd1ede68e016a6f163c97befc5ff2fcdc8ebd4f84b108dba63cb195fa8c84",
+   "lines": 1,
+   "public": "full"
+  },
+  {
+   "path": "Dockerfile",
+   "size": 7892,
+   "sha256": "e4995d1c667d89b7ed5a484e67e00890db98b42e585b874d62d551ed16b09b73",
+   "lines": 83,
+   "public": "account"
+  },
+  {
+   "path": "Dockerfile.offline",
+   "size": 7892,
+   "sha256": "e4995d1c667d89b7ed5a484e67e00890db98b42e585b874d62d551ed16b09b73",
+   "lines": 83,
+   "public": "account"
+  },
+  {
+   "path": "Dockerfile.offline.pinned",
+   "size": 7892,
+   "sha256": "e4995d1c667d89b7ed5a484e67e00890db98b42e585b874d62d551ed16b09b73",
+   "lines": 83,
+   "public": "preview",
+   "preview_lines": 24
+  },
+  {
+   "path": "Dockerfile.vendor",
+   "size": 9857,
+   "sha256": "6aa61cfa4e3a8947cf6bd6beabfd34f82b59e6db5406e77331119cc73d4a4ef1",
+   "lines": 84,
+   "public": "account"
+  },
+  {
+   "path": "FILE_MODES.tsv",
+   "size": 5401669,
+   "sha256": "080ad26e98e8be9e505dfcfac2b90ca135b3f899181291fe52e33f8d2c93cd65",
+   "lines": 59252,
+   "public": "account",
+   "stored": "gzip"
+  },
+  {
+   "path": "MANIFEST.txt",
+   "size": 4516116,
+   "sha256": "39213ddd4055777f7f3b3d00854f1afe3b57c4344de98443a6379f8f9ecdb98e",
+   "lines": 50953,
+   "public": "account",
+   "stored": "gzip"
+  },
+  {
+   "path": "README.md",
+   "size": 3336,
+   "sha256": "f3a24e70a729bacb5c28937e24abd9c3787f6256bd9e05abbd6fc4fb5cbd5688",
+   "lines": 39,
+   "public": "account"
+  },
+  {
+   "path": "SOURCE_DATE_EPOCH.txt",
+   "size": 11,
+   "sha256": "4f962b468288d2dac7eec18b4058e2b2c7f6cbe2398b683cf60dd9bb9d9f8b3d",
+   "lines": 1,
+   "public": "full"
+  },
+  {
+   "path": "TARGET_DIGEST.txt",
+   "size": 446,
+   "sha256": "e9c6f9fbd862933c738da78a7e603f194b7f9cf3ad901a4c655964083c35cc62",
+   "lines": 8,
+   "public": "full"
+  },
+  {
+   "path": "VERIFY_OFFLINE.sh",
+   "size": 10153,
+   "sha256": "3e8184ea230cfd8f41f977e26be6bf7bd03112c396c517837ce0c7de4f7399dd",
+   "lines": 165,
+   "public": "account"
+  },
+  {
+   "path": "discourse-entrypoint.sh",
+   "size": 625,
+   "sha256": "cbdb72f86df3c7ddad4bd6d20bd6d45d5e73bcd53d5a81c1efdfc59008f17cc2",
+   "lines": 12,
+   "public": "account"
+  },
+  {
+   "path": "docs/PROVENANCE.md",
+   "size": 2705,
+   "sha256": "21406c3143dfd1bbd75ddbbec615c78e5f1279f3df7fe69c07746de2cd51aea1",
+   "lines": 36,
+   "public": "account"
+  },
+  {
+   "path": "docs/REBUILD.md",
+   "size": 6201,
+   "sha256": "862072ed4449bd7d1be628200e9fde2bc73d383a2710d32c69ee3d48430d2899",
+   "lines": 62,
+   "public": "account"
+  },
+  {
+   "path": "docs/VERIFY.md",
+   "size": 2060,
+   "sha256": "9fb8c00d3d64121aaae42c084570995459f5593a7f5aa56f56a7c03a27cf4d70",
+   "lines": 34,
+   "public": "account"
+  },
+  {
+   "path": "docs/provenance/BASE_IMAGE_DIGESTS.lock",
+   "size": 52,
+   "sha256": "1dc5394664a90cfda6eb99440e5323ccab4202690e476c0406316be0f501aeb6",
+   "lines": 2,
+   "public": "full"
+  },
+  {
+   "path": "docs/provenance/BUILD_RECIPE.json",
+   "size": 13723,
+   "sha256": "d73fc7ab07151ca6b9453bcb870652609158cc9b285d87876d56d08886ce0ead",
+   "lines": 171,
+   "public": "account"
+  },
+  {
+   "path": "docs/provenance/CUSTODY_INPUTS.json",
+   "size": 657,
+   "sha256": "ec729dc82dc7e272dee80c76c2b8ff5bd3cbc218af2bd79f27b08b865f8df98c",
+   "lines": 17,
+   "public": "account"
+  },
+  {
+   "path": "docs/provenance/SOURCE_FILE_MANIFEST.json",
+   "size": 302236,
+   "sha256": "298145979da69770e2cbf29fef24e3d6b2cf56b81129be654a4062fbbb387f4f",
+   "lines": 5007,
+   "public": "account",
+   "stored": "gzip"
+  },
+  {
+   "path": "docs/provenance/SOURCE_TREE_HASH.json",
+   "size": 316,
+   "sha256": "2ca3ace9b4520045c3a031b1b5bbbbe4cca05acd1b589111e2536e0bbe0b1ad3",
+   "lines": 9,
+   "public": "full"
+  },
+  {
+   "path": "docs/provenance/SYSTEM_PINNING.lock",
+   "size": 777,
+   "sha256": "40d8a43134ec5248927cd41217c8985249450218f4183b3a6efba68759e69370",
+   "lines": 68,
+   "public": "account"
+  },
+  {
+   "path": "docs/provenance/TOOLCHAIN.lock",
+   "size": 8244,
+   "sha256": "402464a2c42158190e6b2d4f81d54fb9cc258cdae6e9ad529913935d4f9b5a36",
+   "lines": 204,
+   "public": "account"
+  },
+  {
+   "path": "kitforge-ruby-gems.rb",
+   "size": 5570,
+   "sha256": "7f6627293be0debc7270e65cfe3559a29d3d95791843866fe1065570a460dd09",
+   "lines": 102,
+   "public": "account"
+  },
+  {
+   "path": "rebuild.json",
+   "size": 1226,
+   "sha256": "326a3691ed3659821ba11dc346995bfe34dd316096fba7e9bef4d273c38d5731",
+   "lines": 31,
+   "public": "account"
+  },
+  {
+   "path": "toolchain/BUILDKIT_TAG.txt",
+   "size": 22,
+   "sha256": "fcd530eeb02b063d2f047adad6eef896422a8e8d558513e5f09b2a262be32573",
+   "lines": 1,
+   "public": "full"
+  }
+ ],
+ "skipped": [],
+ "kit_adds": {
+  "bases": {
+   "files": 5,
+   "bytes": 29796854
+  },
+  "docs": {
+   "files": 27326,
+   "bytes": 181762193
+  },
+  "toolchain": {
+   "files": 1,
+   "bytes": 111529472
+  },
+  "vendored": {
+   "files": 23593,
+   "bytes": 825314783
+  }
+ },
+ "redacted_files": 0
+}

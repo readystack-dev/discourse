@@ -1,0 +1,204 @@
+{
+  "apt_refresh": [
+    {
+      "min_version": "2.8.4ubuntu0.1",
+      "package": "apt",
+      "reason": "CVE-2026-109518: apt 2.8.3 -> 2.8.4ubuntu0.1"
+    },
+    {
+      "min_version": "2.8.4ubuntu0.1",
+      "package": "libapt-pkg6.0t64",
+      "reason": "CVE-2026-109518: libapt-pkg6.0t64 2.8.3 -> 2.8.4ubuntu0.1"
+    },
+    {
+      "min_version": "10.42-4ubuntu2.2",
+      "package": "libpcre2-8-0",
+      "reason": "CVE-2026-103111, CVE-2026-86145, CVE-2026-89156, CVE-2026-89157 \u2026: libpcre2-8-0 10.42-4ubuntu2.1 -> 10.42-4ubuntu2.2"
+    }
+  ],
+  "build_method": "source-rebuild-ruby",
+  "chain_id": 1189,
+  "dep_bumps": [
+    {
+      "level": "patch",
+      "module": "rack",
+      "to": "2.2.25",
+      "why": "GHSA-5v64-555j-wjxm (CVE-2026-125111, high): rack 2.2.24 -> 2.2.25, the fixed 2.2 release (OSV; the CVE tick of 2026-11-10T21:50Z on v2026.10.0-CE-ubuntu24.04-r1). Upstream v2026.10.2's Gemfile.lock still locks rack 2.2.24."
+    },
+    {
+      "level": "patch",
+      "module": "msgpack",
+      "to": "1.8.7",
+      "why": "CVE-2026-126366 (high): msgpack 1.8.5 -> 1.8.7, the fixed 1.8 release (OSV; chain 1057 verdict 2026-11-13: Scout does not report it, so the release gate's OSV cross-check stopped the drive)"
+    }
+  ],
+  "expected_residuals": [],
+  "images": [
+    {
+      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "ref": "ubuntu:24.04",
+      "role": "base"
+    }
+  ],
+  "mod_replaces": [],
+  "runtime_packages": [
+    "curl",
+    "libpq5",
+    "libxml2",
+    "libxslt1.1",
+    "libjemalloc2",
+    "libreadline8t64",
+    "libsqlite3-0",
+    "jpegoptim",
+    "optipng",
+    "pngquant",
+    "gifsicle",
+    "jhead",
+    "brotli",
+    "postgresql-client-16",
+    "git",
+    "rsync",
+    "libblkid1",
+    "libbrotli1",
+    "libbsd0",
+    "libbz2-1.0",
+    "libcairo-gobject2",
+    "libcairo2",
+    "libdatrie1",
+    "libdeflate0",
+    "libexpat1",
+    "libffi8",
+    "libfontconfig1",
+    "libfreetype6",
+    "libfribidi0",
+    "libgdk-pixbuf-2.0-0",
+    "libglib2.0-0t64",
+    "libgomp1",
+    "libgraphite2-3",
+    "libharfbuzz0b",
+    "libheif1",
+    "libicu74",
+    "libjbig0",
+    "libjpeg-turbo8",
+    "liblerc4",
+    "liblzma5",
+    "libmd0",
+    "libmount1",
+    "libpango-1.0-0",
+    "libpangocairo-1.0-0",
+    "libpangoft2-1.0-0",
+    "libpcre2-8-0",
+    "libpixman-1-0",
+    "libpng16-16t64",
+    "librsvg2-2",
+    "libselinux1",
+    "libsharpyuv0",
+    "libthai0",
+    "libtiff6",
+    "libwebp7",
+    "libwebpdemux2",
+    "libwebpmux3",
+    "libx11-6",
+    "libxau6",
+    "libxcb-render0",
+    "libxcb-shm0",
+    "libxcb1",
+    "libxdmcp6",
+    "libxext6",
+    "libxrender1",
+    "libzstd1",
+    "zlib1g",
+    "libheif-plugin-libde265",
+    "fonts-urw-base35"
+  ],
+  "schema": "kitforge.toolchain_lock.v1",
+  "slug": "discourse",
+  "source": {
+    "app_dir": "/var/www/discourse",
+    "app_prune": [
+      ".github",
+      "spec",
+      "tmp/cache",
+      "log/production.log",
+      "frontend/discourse-i18n/package.json",
+      "frontend/discourse-markdown-it/package.json",
+      "frontend/deprecation-silencer/package.json"
+    ],
+    "app_prune_cmds": [
+      "test -s vendor/runtime_node_modules/moment/moment.js && test -s vendor/runtime_node_modules/moment-timezone/moment-timezone-with-data.js && test -d vendor/runtime_node_modules/moment/locale && test -d vendor/runtime_node_modules/moment-timezone-names/locales && test -d vendor/runtime_node_modules/highlightjs/languages && test -s frontend/discourse/app/loader.js && cp node_modules/.pnpm/lock.yaml /tmp/pnpm-lock.yaml && find . -name node_modules -type d -prune -exec rm -rf {} + && mkdir -p node_modules/.pnpm && cp /tmp/pnpm-lock.yaml node_modules/.pnpm/lock.yaml && rm -f /tmp/pnpm-lock.yaml && find plugins -mindepth 2 -maxdepth 2 -type d \\( -name spec -o -name test \\) -prune -exec rm -rf {} +",
+      "bin/rails runner 'abort \"pretty-text bundle is not current\" unless PrettyText::CoreBundle::BUNDLE.precompiled?; abort \"asset-processor bundle is not current\" unless AssetProcessor::BUNDLE.precompiled?; abort \"PrettyText V8 context cannot start (a vendored runtime asset is missing)\" unless PrettyText.v8; puts \"precompiled bundles current, PrettyText V8 context starts\"'",
+      "find docs -mindepth 1 -maxdepth 1 ! -name ADMIN-QUICK-START-GUIDE.md -exec rm -rf {} + && test -s docs/ADMIN-QUICK-START-GUIDE.md && [ \"$(ls -A docs)\" = ADMIN-QUICK-START-GUIDE.md ]"
+    ],
+    "asset_cmds": [
+      "corepack enable",
+      "pnpm install --frozen-lockfile",
+      "bin/rake assets:precompile"
+    ],
+    "asset_env": {
+      "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0",
+      "LOAD_PLUGINS": "1",
+      "RAILS_ENV": "production",
+      "SECRET_KEY_BASE_DUMMY": "1",
+      "SKIP_DB_AND_REDIS": "1"
+    },
+    "asset_packages": [
+      "brotli"
+    ],
+    "build_packages": [
+      "rustc",
+      "libpq-dev",
+      "libxml2-dev",
+      "libxslt1-dev",
+      "libltdl-dev",
+      "libde265-dev",
+      "libheif-dev",
+      "libjpeg-turbo8-dev",
+      "libpng-dev",
+      "libwebp-dev",
+      "librsvg2-dev",
+      "libbz2-dev",
+      "libtiff-dev",
+      "libfreetype-dev",
+      "liblzma-dev",
+      "zlib1g-dev",
+      "libfontconfig-dev"
+    ],
+    "commit": "fb51a71e2e1422fd0cf7e59c5cbbaf60f719e1f9",
+    "commit_epoch": 1795085291,
+    "node_dist": {
+      "sha256": "061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2",
+      "version": "24.22.3"
+    },
+    "offline_build_cmds": [
+      "mkdir -p /tmp/im && tar -xzf /downloads/ImageMagick-7.1.2-35.tar.gz -C /tmp/im --strip-components 1 --no-same-owner && cd /tmp/im && ./configure --prefix=/usr/local --disable-shared --enable-static --enable-delegate-build --enable-bounds-checking --enable-hdri --enable-hugepages --with-threads --with-modules --with-quantum-depth=16 --without-magick-plus-plus --with-bzlib --with-zlib --without-autotrace --with-freetype --with-jpeg --without-lcms --with-lzma --with-png --with-tiff --with-heic --with-rsvg --with-webp && make -j\"$(nproc)\" && make install DESTDIR=/opt/imagemagick && cd / && rm -rf /tmp/im",
+      "cd /opt/imagemagick/usr/local && rm -rf include lib/pkgconfig share/doc share/man bin/MagickCore-config bin/MagickWand-config && rm -f lib/*.a lib/*.la",
+      "/opt/imagemagick/usr/local/bin/magick -version | grep -q '^Version: ImageMagick 7.1.2-35 ' && test \"$(/opt/imagemagick/usr/local/bin/magick -version | grep -o -e png -e tiff -e jpeg -e freetype -e heic -e webp | sort -u | wc -l)\" -eq 6",
+      "mkdir -p /opt/imagemagick/usr/local/share/readystack && printf '%s\\n' '{\"bomFormat\":\"CycloneDX\",\"specVersion\":\"1.5\",\"version\":1,\"metadata\":{\"properties\":[{\"name\":\"readystack:declared-by\",\"value\":\"strategies/discourse.json source.offline_build_cmds\"}]},\"components\":[{\"type\":\"application\",\"name\":\"imagemagick\",\"version\":\"7.1.2-35\",\"cpe\":\"cpe:2.3:a:imagemagick:imagemagick:7.1.2-35:*:*:*:*:*:*:*\",\"purl\":\"pkg:generic/imagemagick@7.1.2-35\"}]}' > /opt/imagemagick/usr/local/share/readystack/imagemagick.cdx.json"
+    ],
+    "ref": "v2026.10.2",
+    "repo": "https://github.com/discourse/discourse",
+    "ruby": {
+      "configure_args": [
+        "--prefix=/usr/local",
+        "--enable-shared",
+        "--disable-install-doc",
+        "--disable-install-static-library",
+        "--enable-yjit"
+      ],
+      "gem_updates": [],
+      "sha256": "d0d3bf3dd8c224a3c3b7ecd816a0f1b2cbcf4f87b5afcbdbe91d3fef177f351a",
+      "version": "3.4.13"
+    },
+    "source_date_epoch": 1795311367,
+    "source_date_epoch_basis": "release-cut",
+    "source_date_epoch_provenance": "the time release v2026.10.2-CE-ubuntu24.04-r1 was cut (2026-11-22T01:36:07Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit fb51a71e2e14, dated 2026-11-19T10:48:11Z (source.commit_epoch).",
+    "vendor_downloads": [
+      {
+        "name": "ImageMagick-7.1.2-35.tar.gz",
+        "sha256": "40b6fefa88fe16ca5a4b3d3db5133eaebfb0157f21f98530bde8aec5dd5b0776",
+        "url": "https://github.com/ImageMagick/ImageMagick/archive/7.1.2-35.tar.gz"
+      }
+    ]
+  },
+  "version": "v2026.10.2"
+}

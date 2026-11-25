@@ -1,0 +1,8 @@
+image_manifest_digest=sha256:e17f4e88d9ed192b1e6457f026a56fd1034d20734e82ff64c3e964eca280a4ed
+config_digest=sha256:0f260d330763f202b6a8454d23ba2e2bc203e3a6a4ffd1cbbd90c9dfd526d49e
+tag=readystack/discourse:v2026.10.2-CE-ubuntu24.04-r1
+probe_port=3000
+probe_path=/srv/status
+probe_timeout=1200
+verify_boot=skip
+verify_boot_reason=this image needs db, redis (not part of this archive); boot it with your own services as the admin handbook describes
