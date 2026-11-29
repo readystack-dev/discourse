@@ -2,8 +2,8 @@
   "schema": "kitforge.custody_inputs.v1",
   "slug": "discourse",
   "repo": "https://github.com/discourse/discourse",
-  "ref": "v2026.10.2",
-  "commit": "fb51a71e2e1422fd0cf7e59c5cbbaf60f719e1f9",
+  "ref": "v2026.11.0",
+  "commit": "d452f325649fb2daae49cdc103180b10a3bd0f14",
   "edition": "CE",
   "ce_audit": {
     "ce_only": true,
