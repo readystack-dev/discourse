@@ -1,9 +1,9 @@
 {
   "bases": [
     {
-      "digest": "sha256:9a04f13b3f80ef056361e30868593b1cfd2279fe19e4081cb93a90bf56819d6a",
-      "layout": "bases/ubuntu_24.04_9c7f200c07e3.oci",
-      "ref": "ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289"
+      "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
+      "layout": "bases/ubuntu_24.04_261d8cb462e9.oci",
+      "ref": "ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2"
     }
   ],
   "engine": {
@@ -16,16 +16,16 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1795849831,
-    "tree_hash": "sha256:7b91a5ddf64322b58102625d9a18d49153e30b6f0c4bb5ef5e6be1e6d8961f7e"
+    "source_date_epoch": 1796190640,
+    "tree_hash": "sha256:c4177fd2ceddbb64fa1cedc09a9dcdadad537ecbe0e75b55174f4b45183a1ce5"
   },
   "probe": {
     "skip": "this image needs db, redis (not part of this archive); boot it with your own services as the admin handbook describes"
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:3de335f9e0540c3277a386938cc2015071ee31eafc93fb765a2d2f0280fe7fc4",
-    "image_manifest_digest": "sha256:2a79868921dbc8d38788827181b50f37e27e6062600861615cc02fc36b2c9bfa",
-    "name": "docker.io/readystack/discourse:v2026.11.0-CE-ubuntu24.04-r1"
+    "config_digest": "sha256:4f1829c4f1f782338557cb02ea13dee1ab721db1678e16a68342aa4befbcc53e",
+    "image_manifest_digest": "sha256:9ccd93ae3ae46831b2a93c75c3cf804c3a701cfb1f62acc8b62c3a914e06ada7",
+    "name": "docker.io/readystack/discourse:v2026.11.0-CE-ubuntu24.04-r2"
   }
 }

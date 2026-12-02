@@ -1,6 +1,6 @@
-# Build kit for `readystack/discourse:v2026.11.0-CE-ubuntu24.04-r1`
+# Build kit for `readystack/discourse:v2026.11.0-CE-ubuntu24.04-r2`
 
-This archive rebuilds the linux/amd64 image `readystack/discourse:v2026.11.0-CE-ubuntu24.04-r1` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:2a79868921dbc8d38788827181b50f37e27e6062600861615cc02fc36b2c9bfa` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
+This archive rebuilds the linux/amd64 image `readystack/discourse:v2026.11.0-CE-ubuntu24.04-r2` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:9ccd93ae3ae46831b2a93c75c3cf804c3a701cfb1f62acc8b62c3a914e06ada7` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
 
 Every release of this kit, its recipe and its defect issues are published at https://github.com/readystack-dev/discourse; the product page is https://readystack.dev/products/discourse.
 
@@ -9,8 +9,8 @@ Every release of this kit, its recipe and its defect issues are published at htt
 You need linux/amd64 Docker with `buildx` 0.30 or later, `jq` and `tar` (docs/REBUILD.md lists the rest, if any, and the hardware ReadyStack used).
 
 ```
-tar -xpzf ReadyStack-discourse-v2026.11.0-CE-ubuntu24.04-r1.tar.gz    # -p keeps each file's mode
-cd v2026.11.0-CE-ubuntu24.04-r1
+tar -xpzf ReadyStack-discourse-v2026.11.0-CE-ubuntu24.04-r2.tar.gz    # -p keeps each file's mode
+cd v2026.11.0-CE-ubuntu24.04-r2
 ./BUILD_OFFLINE.sh            # builds with the network off, from this archive alone
 ./VERIFY_OFFLINE.sh           # compares the rebuilt digest with the published one, then checks the image
 ```
@@ -25,8 +25,8 @@ ReadyStack signs this archive's `rebuild.json` with its release key once the fin
 
 ```
 curl -fsSLo ../cosign.pub https://readystack.dev/keys/cosign.pub
-curl -fsSLo ../ReadyStack-discourse-v2026.11.0-CE-ubuntu24.04-r1.rebuild.json.sigstore https://readystack.dev/api/kit/discourse/v2026.11.0-CE-ubuntu24.04-r1/files/ReadyStack-discourse-v2026.11.0-CE-ubuntu24.04-r1.rebuild.json.sigstore
-python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-discourse-v2026.11.0-CE-ubuntu24.04-r1.rebuild.json.sigstore
+curl -fsSLo ../ReadyStack-discourse-v2026.11.0-CE-ubuntu24.04-r2.rebuild.json.sigstore https://readystack.dev/api/kit/discourse/v2026.11.0-CE-ubuntu24.04-r2/files/ReadyStack-discourse-v2026.11.0-CE-ubuntu24.04-r2.rebuild.json.sigstore
+python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-discourse-v2026.11.0-CE-ubuntu24.04-r2.rebuild.json.sigstore
 ```
 
 `validate` needs Python 3 and cosign. Without building anything it checks the signature over `rebuild.json`, every file's checksum, the tree hash over every file's path, mode and content, each base image layout's digest and the builder archive. `verify`, with the same arguments, also rebuilds with the builder's network egress blocked and exits 0 only when the rebuilt digest is the published one (docs/REBUILD.md).

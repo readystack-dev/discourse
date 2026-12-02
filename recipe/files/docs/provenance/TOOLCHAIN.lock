@@ -22,7 +22,7 @@
     }
   ],
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1307,
+  "chain_id": 1362,
   "dep_bumps": [
     {
       "level": "patch",
@@ -40,7 +40,7 @@
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -171,8 +171,8 @@
     "commit": "d452f325649fb2daae49cdc103180b10a3bd0f14",
     "commit_epoch": 1795531435,
     "node_dist": {
-      "sha256": "061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2",
-      "version": "24.22.3"
+      "sha256": "87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a",
+      "version": "24.23.0"
     },
     "offline_build_cmds": [
       "mkdir -p /tmp/im && tar -xzf /downloads/ImageMagick-7.1.2-35.tar.gz -C /tmp/im --strip-components 1 --no-same-owner && cd /tmp/im && ./configure --prefix=/usr/local --without-gcc-arch --disable-shared --enable-static --enable-delegate-build --enable-bounds-checking --enable-hdri --enable-hugepages --with-threads --with-modules --with-quantum-depth=16 --without-magick-plus-plus --with-bzlib --with-zlib --without-autotrace --with-freetype --with-jpeg --without-lcms --with-lzma --with-png --with-tiff --with-heic --with-rsvg --with-webp && make -j\"$(nproc)\" && make install DESTDIR=/opt/imagemagick && cd / && rm -rf /tmp/im",
@@ -199,9 +199,9 @@
       "sha256": "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1",
       "version": "4.0.10"
     },
-    "source_date_epoch": 1795849831,
+    "source_date_epoch": 1796190640,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v2026.11.0-CE-ubuntu24.04-r1 was cut (2026-11-28T07:10:31Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit d452f325649f, dated 2026-11-24T14:43:55Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v2026.11.0-CE-ubuntu24.04-r2 was cut (2026-12-02T05:50:40Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit d452f325649f, dated 2026-11-24T14:43:55Z (source.commit_epoch).",
     "vendor_downloads": [
       {
         "name": "ImageMagick-7.1.2-35.tar.gz",
