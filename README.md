@@ -6,13 +6,13 @@
 
 # Discourse: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/discourse:v2026.11.0-CE-ubuntu24.04-r2`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/discourse:v2026.11.0-CE-ubuntu24.04-r3`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v2026.11.0-CE-ubuntu24.04-r2](https://github.com/readystack-dev/discourse/releases/tag/v2026.11.0-CE-ubuntu24.04-r2)
-- Image: [`docker.io/readystack/discourse:v2026.11.0-CE-ubuntu24.04-r2`](https://hub.docker.com/r/readystack/discourse/tags), manifest digest `sha256:9ccd93ae3ae46831b2a93c75c3cf804c3a701cfb1f62acc8b62c3a914e06ada7`
+- Release: [v2026.11.0-CE-ubuntu24.04-r3](https://github.com/readystack-dev/discourse/releases/tag/v2026.11.0-CE-ubuntu24.04-r3)
+- Image: [`docker.io/readystack/discourse:v2026.11.0-CE-ubuntu24.04-r3`](https://hub.docker.com/r/readystack/discourse/tags), manifest digest `sha256:1a9d704a34312ebdaf0098594fab5b7d8c9f86253b9d1e906eccb6f16bc75a9a`
 - Product page: https://readystack.dev/products/discourse
 - Source and build recipe: https://readystack.dev/products/discourse/recipe
-- Build trail: https://readystack.dev/products/discourse/trail/v2026.11.0-CE-ubuntu24.04-r2
+- Build trail: https://readystack.dev/products/discourse/trail/v2026.11.0-CE-ubuntu24.04-r3
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=discourse
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://github.com/discourse/discou
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-02 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-06 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 162 packages with copyleft licences (AGPL, CDDL, GPL, LGPL, MPL), 153 of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component). AGPL: fonts-urw-base35.
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`discourse`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-02; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-04; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/discourse.
@@ -45,7 +45,7 @@ Discourse is distributed under its upstream licence (GPL-2.0-or-later); the kit 
 
 ## Download
 
-From the [v2026.11.0-CE-ubuntu24.04-r2 release](https://github.com/readystack-dev/discourse/releases/tag/v2026.11.0-CE-ubuntu24.04-r2): `ReadyStack-discourse-v2026.11.0-CE-ubuntu24.04-r2.tar.gz` (845.6 MB), SHA-256 `279ac1b2c46e0f1e7a4ccc205ab44a421fca25fc131be27b34a46382c55810c2`.
+From the [v2026.11.0-CE-ubuntu24.04-r3 release](https://github.com/readystack-dev/discourse/releases/tag/v2026.11.0-CE-ubuntu24.04-r3): `ReadyStack-discourse-v2026.11.0-CE-ubuntu24.04-r3.tar.gz` (847.3 MB), SHA-256 `255de7a1b8f8f848763e0d8e0472b5e8307f019cea808c46e93f84c34adfb027`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-discourse-v2026.11.0-CE-ubuntu24.04-r2.rebuild.json.sigstore ReadyStack-discourse-v2026.11.0-CE-ubuntu24.04-r2.rebuild.json
+  --bundle ReadyStack-discourse-v2026.11.0-CE-ubuntu24.04-r3.rebuild.json.sigstore ReadyStack-discourse-v2026.11.0-CE-ubuntu24.04-r3.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-discourse-v2026.11.0-CE-ubuntu24.04-r2.tar.gz
-cd v2026.11.0-CE-ubuntu24.04-r2
+tar -xpzf ReadyStack-discourse-v2026.11.0-CE-ubuntu24.04-r3.tar.gz
+cd v2026.11.0-CE-ubuntu24.04-r3
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-discourse-v2026.11.0-CE-ubuntu24.04-r2.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-discourse-v2026.11.0-CE-ubuntu24.04-r3.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 

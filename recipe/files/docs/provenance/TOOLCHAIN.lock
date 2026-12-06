@@ -22,7 +22,7 @@
     }
   ],
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1362,
+  "chain_id": 1483,
   "dep_bumps": [
     {
       "level": "patch",
@@ -35,6 +35,12 @@
       "module": "msgpack",
       "to": "1.8.7",
       "why": "CVE-2026-126366 (high): msgpack 1.8.5 -> 1.8.7, the fixed 1.8 release (OSV; chain 1057 verdict 2026-11-13: Scout does not report it, so the release gate's OSV cross-check stopped the drive)"
+    },
+    {
+      "level": "minor",
+      "module": "addressable",
+      "to": "2.10.0",
+      "why": "GHSA-grhv-8jgq-r74x, GHSA-jrfq-gw62-2f3j, GHSA-mrrj-5mhw-rcf2, GHSA-qrq6-rcpx-pmm6 \u2026: addressable 2.9.2 -> 2.10.0"
     }
   ],
   "expected_residuals": [],
@@ -175,10 +181,10 @@
       "version": "24.23.0"
     },
     "offline_build_cmds": [
-      "mkdir -p /tmp/im && tar -xzf /downloads/ImageMagick-7.1.2-35.tar.gz -C /tmp/im --strip-components 1 --no-same-owner && cd /tmp/im && ./configure --prefix=/usr/local --without-gcc-arch --disable-shared --enable-static --enable-delegate-build --enable-bounds-checking --enable-hdri --enable-hugepages --with-threads --with-modules --with-quantum-depth=16 --without-magick-plus-plus --with-bzlib --with-zlib --without-autotrace --with-freetype --with-jpeg --without-lcms --with-lzma --with-png --with-tiff --with-heic --with-rsvg --with-webp && make -j\"$(nproc)\" && make install DESTDIR=/opt/imagemagick && cd / && rm -rf /tmp/im",
+      "mkdir -p /tmp/im && tar -xzf /downloads/ImageMagick-7.1.2-36.tar.gz -C /tmp/im --strip-components 1 --no-same-owner && cd /tmp/im && ./configure --prefix=/usr/local --without-gcc-arch --disable-shared --enable-static --enable-delegate-build --enable-bounds-checking --enable-hdri --enable-hugepages --with-threads --with-modules --with-quantum-depth=16 --without-magick-plus-plus --with-bzlib --with-zlib --without-autotrace --with-freetype --with-jpeg --without-lcms --with-lzma --with-png --with-tiff --with-heic --with-rsvg --with-webp && make -j\"$(nproc)\" && make install DESTDIR=/opt/imagemagick && cd / && rm -rf /tmp/im",
       "cd /opt/imagemagick/usr/local && rm -rf include lib/pkgconfig share/doc share/man bin/MagickCore-config bin/MagickWand-config && rm -f lib/*.a lib/*.la",
-      "! grep -E -e '-m(tune|arch|cpu)=' /opt/imagemagick/usr/local/lib/ImageMagick-7.1.2/config-Q16HDRI/configure.xml && /opt/imagemagick/usr/local/bin/magick -version | grep -q '^Version: ImageMagick 7.1.2-35 ' && test \"$(/opt/imagemagick/usr/local/bin/magick -version | grep -o -e png -e tiff -e jpeg -e freetype -e heic -e webp | sort -u | wc -l)\" -eq 6",
-      "mkdir -p /opt/imagemagick/usr/local/share/readystack && printf '%s\\n' '{\"bomFormat\":\"CycloneDX\",\"specVersion\":\"1.5\",\"version\":1,\"metadata\":{\"properties\":[{\"name\":\"readystack:declared-by\",\"value\":\"strategies/discourse.json source.offline_build_cmds\"}]},\"components\":[{\"type\":\"application\",\"name\":\"imagemagick\",\"version\":\"7.1.2-35\",\"cpe\":\"cpe:2.3:a:imagemagick:imagemagick:7.1.2-35:*:*:*:*:*:*:*\",\"purl\":\"pkg:generic/imagemagick@7.1.2-35\"}]}' > /opt/imagemagick/usr/local/share/readystack/imagemagick.cdx.json"
+      "! grep -E -e '-m(tune|arch|cpu)=' /opt/imagemagick/usr/local/lib/ImageMagick-7.1.2/config-Q16HDRI/configure.xml && /opt/imagemagick/usr/local/bin/magick -version | grep -q '^Version: ImageMagick 7.1.2-36 ' && test \"$(/opt/imagemagick/usr/local/bin/magick -version | grep -o -e png -e tiff -e jpeg -e freetype -e heic -e webp | sort -u | wc -l)\" -eq 6",
+      "mkdir -p /opt/imagemagick/usr/local/share/readystack && printf '%s\\n' '{\"bomFormat\":\"CycloneDX\",\"specVersion\":\"1.5\",\"version\":1,\"metadata\":{\"properties\":[{\"name\":\"readystack:declared-by\",\"value\":\"strategies/discourse.json source.offline_build_cmds\"}]},\"components\":[{\"type\":\"application\",\"name\":\"imagemagick\",\"version\":\"7.1.2-36\",\"cpe\":\"cpe:2.3:a:imagemagick:imagemagick:7.1.2-36:*:*:*:*:*:*:*\",\"purl\":\"pkg:generic/imagemagick@7.1.2-36\"}]}' > /opt/imagemagick/usr/local/share/readystack/imagemagick.cdx.json"
     ],
     "ref": "v2026.11.0",
     "repo": "https://github.com/discourse/discourse",
@@ -199,14 +205,14 @@
       "sha256": "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1",
       "version": "4.0.10"
     },
-    "source_date_epoch": 1796190640,
+    "source_date_epoch": 1796398103,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v2026.11.0-CE-ubuntu24.04-r2 was cut (2026-12-02T05:50:40Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit d452f325649f, dated 2026-11-24T14:43:55Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v2026.11.0-CE-ubuntu24.04-r3 was cut (2026-12-04T15:28:23Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit d452f325649f, dated 2026-11-24T14:43:55Z (source.commit_epoch).",
     "vendor_downloads": [
       {
-        "name": "ImageMagick-7.1.2-35.tar.gz",
-        "sha256": "40b6fefa88fe16ca5a4b3d3db5133eaebfb0157f21f98530bde8aec5dd5b0776",
-        "url": "https://github.com/ImageMagick/ImageMagick/archive/7.1.2-35.tar.gz"
+        "name": "ImageMagick-7.1.2-36.tar.gz",
+        "sha256": "5ba807e38a6bcb7c3c96a166485e270c5017aaa6b166f0440dc4b2badf6e6167",
+        "url": "https://github.com/ImageMagick/ImageMagick/archive/7.1.2-36.tar.gz"
       }
     ]
   },
