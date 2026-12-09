@@ -1,14 +1,14 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "discourse",
-  "image": "readystack/discourse:v2026.11.0-CE-ubuntu24.04-r3",
+  "image": "readystack/discourse:v2026.11.0-CE-ubuntu24.04-r4",
   "build_method": "source-rebuild-ruby",
   "source": {
     "repo": "https://github.com/discourse/discourse",
     "ref": "v2026.11.0",
     "commit": "d452f325649fb2daae49cdc103180b10a3bd0f14",
-    "source_date_epoch": 1796398103,
-    "source_date_epoch_provenance": "the time release v2026.11.0-CE-ubuntu24.04-r3 was cut (2026-12-04T15:28:23Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit d452f325649f, dated 2026-11-24T14:43:55Z (source.commit_epoch).",
+    "source_date_epoch": 1796822769,
+    "source_date_epoch_provenance": "the time release v2026.11.0-CE-ubuntu24.04-r4 was cut (2026-12-09T13:26:09Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit d452f325649f, dated 2026-11-24T14:43:55Z (source.commit_epoch).",
     "_version_note": "Discourse publishes no GitHub releases. Bare vYYYY.M.P tags are the stable channel; vYYYY.M.P-latest tags are the tests-passed (beta) channel, which retarget.py's version_key already skips. Latest stable on 2026-10-10: v2026.9.0 (v2026.10.0-latest is beta).",
     "ruby": {
       "version": "4.0.10",
@@ -29,8 +29,8 @@
       "_note": "UPDATE 2026-11-28 (v2026.11.0): the Gemfile now says ruby \"~> 4.0.0\" (v2026.10.2: \">= 3.4\", \"< 4.1\"; the v2026.11.0 Gemfile.lock records ruby 4.0.7), so Bundler refuses Ruby 3.4 and the kit moves to the 4.0 line: 4.0.10 is ruby-lang.org's newest 4.0 (released 2026-11-18; the sha256 is index.txt's for ruby-4.0.10.tar.gz, read 2026-11-28, the same pin mastodon and openproject carry). gem_updates: Ruby 4.0's default json gem is 2.18.x, inside GHSA-3m6g-2423-7cp3 (high, fixed in 2.19.2); it is replaced with json 2.21.2, the version Discourse v2026.11.0's own Gemfile.lock locks, so the image carries one json (the mastodon and openproject fix on the same Ruby). --enable-yjit stays (noble's rustc builds it, as for mastodon on 4.0.10). Earlier notes below were written for 3.4.13 and earlier and name them as they were then. UPDATE 2026-11-22: 3.4.13 is the newest 3.4 on ruby-lang.org (released 2026-11-18; index.txt sha256 and the release announcement; the tarball downloaded 2026-11-22 hashes to it). It replaces 3.4.12 for GHSA-34m4-m9fh-gqp5, GHSA-7x2q-68qv-6p8x, GHSA-3p8q-wmhx-vm2w (critical), CVE-2026-132825 and GHSA-87fm-7w84-j2px, GHSA-wpqw-5qxg-m68r, GHSA-7whj-cfh7-xgm4 (high): seven Regexp and String case-conversion bugs, some with public PoCs for remote code execution, fixed in 4.0.10, 3.4.13 and 3.3.14 (ruby-lang.org advisory, 2026-11-18). Earlier notes below were written for 3.4.12 and name it as it was then. Gemfile at v2026.10.0: ruby \">= 3.4\", \"< 4.1\" (the lock records 3.4.7). 3.4.12 is the newest 3.4 on ruby-lang.org (released 2026-10-23; index.txt sha256, read 2026-11-08). It replaces 3.4.11 (v2026.9.1-r1) for CVE-2026-97229 (CISA KEV since 2026-10-29): an integer overflow in the size of a compiled regular expression in Ruby's Onigmo engine (ruby/ruby #19020), fixed in 3.4.12 together with the bugs behind CVE-2026-89078, CVE-2026-93577 and CVE-2026-110264. 3.4.11 -> 3.4.12 (26 commits) changes the interpreter's C sources, no file under lib/ and not gems/bundled_gems: its default and bundled gems are 3.4.11's, which carried no medium+ fixable finding (grype on ruby:3.4.11-alpine, 2026-10-10: json 2.9.1 low only). --enable-yjit with noble's rustc (build_packages): upstream's image runs YJIT (RUBY_YJIT_ENABLE=1 in discourse_docker); rustc is a build deb only. Upstream's discourse_docker base image took 3.4.12 on 2026-10-23 and moved to Ruby 4.0.9 on 2026-10-26; this kit stays on the 3.4 line the release it supersedes shipped (a Ruby 4.0 move is its own change)."
     },
     "node_dist": {
-      "version": "24.23.0",
-      "sha256": "87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a",
+      "version": "24.24.0",
+      "sha256": "dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937",
       "_note": "Asset build only. package.json engines node >= 20, packageManager pnpm@12.11.2 (via corepack; pnpm@10.34.5 up to v2026.9.1; pnpm 12 needs node >=18)."
     },
     "app_dir": "/var/www/discourse",

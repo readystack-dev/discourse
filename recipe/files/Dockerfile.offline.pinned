@@ -9,7 +9,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs --mount=type=bind,so
     dpkg --configure -a && bad= && for d in "$@"; do p=$(dpkg-deb -f "$d" Package) v=$(dpkg-deb -f "$d" Version); \
       case "$(dpkg-query -W -f='${Version} ${db:Status-Abbrev}' "$p" 2>/dev/null)" in "$v ii"*) ;; *) bad="$bad $p=$v" ;; esac; done && \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; }
-ARG SOURCE_DATE_EPOCH=1796398103
+ARG SOURCE_DATE_EPOCH=1796822769
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 COPY vendored/ruby/ /tmp/ruby/
 RUN cd /tmp/ruby && echo 'b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1  ruby-4.0.10.tar.gz' | sha256sum -c - && \
@@ -47,7 +47,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; } && \
     rm -rf /var/lib/apt/lists/* \
            /var/log/dpkg.log /var/log/alternatives.log /var/log/apt /var/cache/ldconfig/aux-cache /var/cache/fontconfig
-ARG SOURCE_DATE_EPOCH=1796398103
+ARG SOURCE_DATE_EPOCH=1796822769
 RUN groupadd -r discourse && useradd -r -g discourse -s /bin/sh -d /home/discourse -m discourse && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
     sed -ri "s/^([^:]*:[^:]*):[0-9]*:/\1:$((SOURCE_DATE_EPOCH/86400)):/" /etc/shadow && \
@@ -66,7 +66,7 @@ RUN ! ldd /usr/local/bin/magick | grep -F 'not found' && magick -version | grep 
     ruby --version | grep -qF 'ruby 4.0.10'
 LABEL org.opencontainers.image.title="Discourse"
 LABEL org.opencontainers.image.description="Discourse built from source on Ubuntu 24.04: non-root Pitchfork web server with supervised Sidekiq; needs PostgreSQL (pgvector) and Redis"
-LABEL org.opencontainers.image.version="v2026.11.0-CE-ubuntu24.04-r3"
+LABEL org.opencontainers.image.version="v2026.11.0-CE-ubuntu24.04-r4"
 LABEL org.opencontainers.image.revision="d452f325649fb2daae49cdc103180b10a3bd0f14"
 LABEL org.opencontainers.image.licenses="GPL-2.0-or-later"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/discourse"

@@ -19,10 +19,35 @@
       "min_version": "0.10.6-2ubuntu0.6",
       "package": "libssh-4",
       "reason": "USN-9187-1: libssh-4 0.10.6-2ubuntu0.5 -> 0.10.6-2ubuntu0.6"
+    },
+    {
+      "min_version": "2.39-0ubuntu8.13",
+      "package": "libc6",
+      "reason": "CVE-2026-136270: libc6 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.13"
+    },
+    {
+      "min_version": "2.39-0ubuntu8.13",
+      "package": "libc-bin",
+      "reason": "UBUNTU-CVE-2026-100290, UBUNTU-CVE-2026-115819, UBUNTU-CVE-2026-121758, UBUNTU-CVE-2026-124024 \u2026: libc-bin 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.13"
+    },
+    {
+      "min_version": "2.6.1-2ubuntu0.9",
+      "package": "libexpat1",
+      "reason": "CVE-2026-139881, CVE-2026-141595, CVE-2026-141596, UBUNTU-CVE-2026-139881 \u2026: libexpat1 2.6.1-2ubuntu0.8 -> 2.6.1-2ubuntu0.9"
+    },
+    {
+      "min_version": "74.2-1ubuntu3.3",
+      "package": "libicu74",
+      "reason": "CVE-2025-5222, UBUNTU-CVE-2025-5222, USN-9584-1: libicu74 74.2-1ubuntu3.2 -> 74.2-1ubuntu3.3"
+    },
+    {
+      "min_version": "16.16-0ubuntu0.24.04.1",
+      "package": "libpq5",
+      "reason": "CVE-2026-116303, CVE-2026-116304, CVE-2026-116306, CVE-2026-116307 \u2026: libpq5 16.15-0ubuntu0.24.04.1 -> 16.16-0ubuntu0.24.04.1"
     }
   ],
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1483,
+  "chain_id": 1557,
   "dep_bumps": [
     {
       "level": "patch",
@@ -177,8 +202,8 @@
     "commit": "d452f325649fb2daae49cdc103180b10a3bd0f14",
     "commit_epoch": 1795531435,
     "node_dist": {
-      "sha256": "87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a",
-      "version": "24.23.0"
+      "sha256": "dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937",
+      "version": "24.24.0"
     },
     "offline_build_cmds": [
       "mkdir -p /tmp/im && tar -xzf /downloads/ImageMagick-7.1.2-36.tar.gz -C /tmp/im --strip-components 1 --no-same-owner && cd /tmp/im && ./configure --prefix=/usr/local --without-gcc-arch --disable-shared --enable-static --enable-delegate-build --enable-bounds-checking --enable-hdri --enable-hugepages --with-threads --with-modules --with-quantum-depth=16 --without-magick-plus-plus --with-bzlib --with-zlib --without-autotrace --with-freetype --with-jpeg --without-lcms --with-lzma --with-png --with-tiff --with-heic --with-rsvg --with-webp && make -j\"$(nproc)\" && make install DESTDIR=/opt/imagemagick && cd / && rm -rf /tmp/im",
@@ -205,9 +230,9 @@
       "sha256": "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1",
       "version": "4.0.10"
     },
-    "source_date_epoch": 1796398103,
+    "source_date_epoch": 1796822769,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v2026.11.0-CE-ubuntu24.04-r3 was cut (2026-12-04T15:28:23Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit d452f325649f, dated 2026-11-24T14:43:55Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v2026.11.0-CE-ubuntu24.04-r4 was cut (2026-12-09T13:26:09Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit d452f325649f, dated 2026-11-24T14:43:55Z (source.commit_epoch).",
     "vendor_downloads": [
       {
         "name": "ImageMagick-7.1.2-36.tar.gz",
