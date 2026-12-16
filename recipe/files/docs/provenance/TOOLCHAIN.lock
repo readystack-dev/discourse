@@ -67,7 +67,7 @@
     }
   ],
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1579,
+  "chain_id": 1629,
   "dep_bumps": [
     {
       "level": "patch",
@@ -91,7 +91,7 @@
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
+      "digest": "sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -250,9 +250,9 @@
       "sha256": "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1",
       "version": "4.0.10"
     },
-    "source_date_epoch": 1796882471,
+    "source_date_epoch": 1797396503,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v2026.11.0-CE-ubuntu24.04-r5 was cut (2026-12-10T06:01:11Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit d452f325649f, dated 2026-11-24T14:43:55Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v2026.11.0-CE-ubuntu24.04-r6 was cut (2026-12-16T04:48:23Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit d452f325649f, dated 2026-11-24T14:43:55Z (source.commit_epoch).",
     "vendor_downloads": [
       {
         "name": "ImageMagick-7.1.2-36.tar.gz",
