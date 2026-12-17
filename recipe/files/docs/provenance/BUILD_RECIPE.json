@@ -1,14 +1,14 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "discourse",
-  "image": "readystack/discourse:v2026.11.0-CE-ubuntu24.04-r6",
+  "image": "readystack/discourse:v2026.11.0-CE-ubuntu24.04-r7",
   "build_method": "source-rebuild-ruby",
   "source": {
     "repo": "https://github.com/discourse/discourse",
     "ref": "v2026.11.0",
     "commit": "d452f325649fb2daae49cdc103180b10a3bd0f14",
-    "source_date_epoch": 1797396503,
-    "source_date_epoch_provenance": "the time release v2026.11.0-CE-ubuntu24.04-r6 was cut (2026-12-16T04:48:23Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit d452f325649f, dated 2026-11-24T14:43:55Z (source.commit_epoch).",
+    "source_date_epoch": 1797485360,
+    "source_date_epoch_provenance": "the time release v2026.11.0-CE-ubuntu24.04-r7 was cut (2026-12-17T05:29:20Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit d452f325649f, dated 2026-11-24T14:43:55Z (source.commit_epoch).",
     "_version_note": "Discourse publishes no GitHub releases. Bare vYYYY.M.P tags are the stable channel; vYYYY.M.P-latest tags are the tests-passed (beta) channel, which retarget.py's version_key already skips. Latest stable on 2026-10-10: v2026.9.0 (v2026.10.0-latest is beta).",
     "ruby": {
       "version": "4.0.10",
